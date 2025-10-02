@@ -1,0 +1,24 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*.sqlite3
+
+# Virtual environment
+venv/
+
+# VS Code settings
+.vscode/
+
+# Django stuff
+*.log
+*.pot
+*.pyc
+*.py~
+
+# DB backups
+*.sqlite3
+db.sqlite3
+
+# OS files
+.DS_Store
+Thumbs.db

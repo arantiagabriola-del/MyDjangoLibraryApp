@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Library Home</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Segoe UI", sans-serif;
+            background: linear-gradient(to right, #ffe6f0, #fff0f5);
+            color: #333;
+        }
+
+        header {
+            background-color: #e75480;
+            color: #fff;
+            padding: 20px;
+            text-align: center;
+            font-size: 1.8em;
+            font-weight: bold;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            letter-spacing: 1px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 30px;
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(231, 84, 128, 0.1);
+        }
+
+        h2 {
+            margin-bottom: 20px;
+            color: #d6336c;
+            border-left: 6px solid #e75480;
+            padding-left: 12px;
+            font-size: 1.5em;
+        }
+
+        ul {
+            list-style: none;
+            margin-bottom: 40px;
+        }
+
+        li {
+            padding: 16px;
+            margin-bottom: 16px;
+            background: #fff0f5;
+            border-left: 5px solid #e75480;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            transition: background 0.3s;
+        }
+
+        li:hover {
+            background: #ffe6f0;
+        }
+
+        .book-title {
+            font-weight: bold;
+            font-size: 1.2em;
+            color: #b03060;
+        }
+
+        .byline {
+            font-style: italic;
+            color: #666;
+            margin-top: 3px;
+            display: block;
+        }
+
+        .categories {
+            color: #444;
+            margin-top: 6px;
+            display: block;
+        }
+
+        .published {
+            font-size: 0.9em;
+            color: #888;
+            margin-top: 5px;
+            display: block;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 60px;
+            color: #aaa;
+            font-size: 0.85em;
+        }
+
+    </style>
+</head>
+<body>
+    <header>📚 My Django Library</header>
+
+    <div class="container">
+        <h2>Categories</h2>
+        <ul>
+            {% for category in categories %}
+                <li>{{ category.name }}</li>
+            {% empty %}
+                <li>No categories found.</li>
+            {% endfor %}
+        </ul>
+
+        <h2>Books</h2>
+        <ul>
+            {% for book in books %}
+                <li>
+                    <span class="book-title">{{ book.title }}</span>
+                    <span class="byline">by {{ book.author.name }}</span>
+                    <span class="categories">
+                        Categories:
+                        {% for cat in book.categories.all %}
+                            {{ cat.name }}{% if not forloop.last %}, {% endif %}
+                        {% endfor %}
+                    </span>
+                    <span class="published">Published on {{ book.published }}</span>
+                </li>
+            {% empty %}
+                <li>No books found.</li>
+            {% endfor %}
+        </ul>
+    </div>
+
+    <footer>
+        &copy; {{ now|date:"Y" }} My Pink Library App 🌸
+    </footer>
+</body>
+</html>
